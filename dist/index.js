@@ -1324,6 +1324,26 @@ function registerTools(server, api) {
             return err(e);
         }
     });
+    // 126. Web (POST)
+    server.tool("netintel_web_monitor", "Monitor a web page for changes — fetch a URL, compare it with your previous check and return changed true/false, the added and removed lines, the percent changed and the new content only when it changed. First call stores the baseline…", { url: z.string(), watch_id: z.string().optional() }, async ({ url, watch_id }) => {
+        try {
+            const res = await api.post("/web/monitor", { url, watch_id });
+            return ok(res.data);
+        }
+        catch (e) {
+            return err(e);
+        }
+    });
+    // 127. Domain
+    server.tool("netintel_domain_watch", "Monitor a domain for changes — DNS records, nameservers, MX, SPF and DMARC, TLS certificate and expiry, newly issued certificates in CT logs, registrar and expiration via RDAP, and the live site's redirect and title, compared with your…", { domain: z.string(), watch_id: z.string().optional() }, async ({ domain, watch_id }) => {
+        try {
+            const res = await api.get("/domain/watch", { params: params({ domain, watch_id }) });
+            return ok(res.data);
+        }
+        catch (e) {
+            return err(e);
+        }
+    });
 }
 // The NetIntel Router: "which x402 endpoint should I call?" over the whole
 // Coinbase Bazaar catalog — every provider, not only NetIntel — on its own host.

@@ -29,6 +29,15 @@ test("package-lock.json's own version follows package.json (directory launcher l
   assert.equal(lock.packages[""].version, pkg.version);
 });
 
+test("server.json never makes the wallet key required (the agent's own wallet can pay)", () => {
+  // Registry consumers read this file: mcprush labelled us "API key" from
+  // isRequired:true, and installers may prompt for every required variable.
+  const env = json("server.json").packages[0].environmentVariables ?? [];
+  const key = env.find((v) => v.name === "EVM_PRIVATE_KEY");
+  if (key) assert.equal(key.isRequired, false);
+  assert.ok(env.every((v) => !v.isRequired), "no required variables");
+});
+
 test("plugin and marketplace agree on the plugin version", () => {
   assert.equal(market.metadata.version, plugin.version);
   assert.equal(market.plugins[0].name, plugin.name);

@@ -6,19 +6,19 @@
     "url": "https://github.com/kjgueye/netintel-mcp",
     "source": "github"
   },
-  "version": "1.1.66",
+  "version": "1.1.68",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "netintel-mcp",
-      "version": "1.1.66",
+      "version": "1.1.68",
       "transport": {
         "type": "stdio"
       },
       "environmentVariables": [
         {
-          "description": "EVM wallet private key with USDC on Base mainnet for x402 micropayments",
-          "isRequired": true,
+          "description": "Optional. A dedicated wallet's private key (USDC on Base) to pay each call automatically. Leave unset and every paid tool returns the exact request and price for the agent's own wallet (AgentCash, Coinbase Agentic Wallet or Coinbase Wallet MCP) to pay.",
+          "isRequired": false,
           "format": "string",
           "isSecret": true,
           "name": "EVM_PRIVATE_KEY"
