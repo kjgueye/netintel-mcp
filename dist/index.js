@@ -913,16 +913,6 @@ function registerTools(server, api) {
             return err(e);
         }
     });
-    // 84. Openai (POST)
-    server.tool("netintel_openai_gpt_4_1_nano", "Call OpenAI's gpt-4.1-nano via a single pay-per-call x402 endpoint — no OpenAI account or API key needed, pay $0.005 per request in USDC. Standard OpenAI chat.completions request/response shape, capped input and output. Search terms:…", { messages: z.array(z.any()), max_tokens: z.number().optional(), temperature: z.number().optional(), top_p: z.number().optional() }, async ({ messages, max_tokens, temperature, top_p }) => {
-        try {
-            const res = await api.post("/openai/gpt-4-1-nano", { messages, max_tokens, temperature, top_p });
-            return ok(res.data);
-        }
-        catch (e) {
-            return err(e);
-        }
-    });
     // 85. Openai (POST)
     server.tool("netintel_openai_gpt_5_5", "Call OpenAI's gpt-5.5 via a single pay-per-call x402 endpoint — no OpenAI account or API key needed, pay $0.65 per request in USDC. Standard OpenAI chat.completions request/response shape, capped input and output. Search terms: OpenAI…", { messages: z.array(z.any()), max_completion_tokens: z.number().optional() }, async ({ messages, max_completion_tokens }) => {
         try {
