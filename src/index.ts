@@ -1000,7 +1000,7 @@ function registerTools(server: McpServer, api: AxiosInstance) {
   // 71. Ai Image (POST)
   server.tool(
     "netintel_ai_image",
-    "Generate agent-ready image assets (icons, logos, social graphics, thumbnails, banners) with gpt-image-1. Claude refines the prompt, screens content, adds alt text and a score. Returns image_url as a base64 PNG data URI. Flat $0.25; n=1…",
+    "Generate agent-ready image assets (icons, logos, social graphics, thumbnails, banners) with gpt-image-2.6-flare. Claude refines the prompt, screens content, adds alt text and a score. Returns image_url as a base64 PNG data URI. Flat $0.25; n=1…",
     { prompt: z.string(), use_case: z.string().optional(), aspect_ratio: z.string().optional(), style: z.string().optional(), brand_colors: z.array(z.string()).optional() },
     async ({ prompt, use_case, aspect_ratio, style, brand_colors }) => {
       try {
