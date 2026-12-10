@@ -784,7 +784,7 @@ function registerTools(server, api) {
         }
     });
     // 71. Ai Image (POST)
-    server.tool("netintel_ai_image", "Generate agent-ready image assets (icons, logos, social graphics, thumbnails, banners) with gpt-image-1. Claude refines the prompt, screens content, adds alt text and a score. Returns image_url as a base64 PNG data URI. Flat $0.25; n=1…", { prompt: z.string(), use_case: z.string().optional(), aspect_ratio: z.string().optional(), style: z.string().optional(), brand_colors: z.array(z.string()).optional() }, async ({ prompt, use_case, aspect_ratio, style, brand_colors }) => {
+    server.tool("netintel_ai_image", "Generate agent-ready image assets (icons, logos, social graphics, thumbnails, banners) with gpt-image-2.6-flare. Claude refines the prompt, screens content, adds alt text and a score. Returns image_url as a base64 PNG data URI. Flat $0.25; n=1…", { prompt: z.string(), use_case: z.string().optional(), aspect_ratio: z.string().optional(), style: z.string().optional(), brand_colors: z.array(z.string()).optional() }, async ({ prompt, use_case, aspect_ratio, style, brand_colors }) => {
         try {
             const res = await api.post("/ai-image/generate", { prompt, use_case, aspect_ratio, style, brand_colors });
             return ok(res.data);
@@ -957,16 +957,6 @@ function registerTools(server, api) {
     server.tool("netintel_openai_gpt_5_1", "Call OpenAI's gpt-5.1 via a single pay-per-call x402 endpoint — no OpenAI account or API key needed, pay $0.15 per request in USDC. Standard OpenAI chat.completions request/response shape, capped input and output. Search terms: OpenAI…", { messages: z.array(z.any()), max_completion_tokens: z.number().optional() }, async ({ messages, max_completion_tokens }) => {
         try {
             const res = await api.post("/openai/gpt-5-1", { messages, max_completion_tokens });
-            return ok(res.data);
-        }
-        catch (e) {
-            return err(e);
-        }
-    });
-    // 90. Openai (POST)
-    server.tool("netintel_openai_gpt_5_nano", "Call OpenAI's gpt-5-nano via a single pay-per-call x402 endpoint — no OpenAI account or API key needed, pay $0.005 per request in USDC. Standard OpenAI chat.completions request/response shape, capped input and output. Search terms: OpenAI…", { messages: z.array(z.any()), max_completion_tokens: z.number().optional() }, async ({ messages, max_completion_tokens }) => {
-        try {
-            const res = await api.post("/openai/gpt-5-nano", { messages, max_completion_tokens });
             return ok(res.data);
         }
         catch (e) {
