@@ -1,0 +1,109 @@
+# Publishes netintel-mcp to npm and the official MCP registry with NO stored
+# secrets: npm trusted publishing (OIDC) + `mcp-publisher login github-oidc`.
+#
+# Trigger: any push to main that changes package.json, or a manual run.
+# It is idempotent: each half only runs if that version is not already there,
+# so a re-run after a half-failure finishes the job instead of double-publishing.
+#
+# One-time setup (owner, on npmjs.com): package netintel-mcp -> Settings ->
+# Trusted publishing -> GitHub Actions: owner kjgueye, repo netintel-mcp,
+# workflow publish.yml. Without it the npm step fails with 404/403.
+#
+# NetIntel's `scripts/sync-ecosystem.ts --execute` bumps the version and pushes
+# to main; this workflow then does the publish that used to need npm 2FA and a
+# registry token on the workstation.
+name: Publish (npm + MCP registry)
+
+on:
+  push:
+    branches: [main]
+    paths: [package.json]
+  workflow_dispatch:
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write # OIDC for npm trusted publishing and the MCP registry
+      contents: read
+    env:
+      MCP_PUBLISHER_VERSION: v1.8.1
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "lts/*"
+          registry-url: "https://registry.npmjs.org"
+
+      # Trusted publishing needs npm CLI >= 11.5.1.
+      - run: npm install -g npm@11
+
+      - name: Read version, check what is already published
+        id: v
+        run: |
+          set -euo pipefail
+          V=$(node -p "require('./package.json').version")
+          S=$(jq -r .version server.json)
+          if [ "$V" != "$S" ]; then echo "::error::package.json $V != server.json $S"; exit 1; fi
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+          if npm view "netintel-mcp@$V" version >/dev/null 2>&1; then
+            echo "npm=done" >> "$GITHUB_OUTPUT"
+          else
+            echo "npm=todo" >> "$GITHUB_OUTPUT"
+          fi
+          # The search returns every version; pick the one flagged isLatest.
+          R=$(curl -fsS "https://registry.modelcontextprotocol.io/v0/servers?search=netintel&limit=100" \
+              | jq -r '.servers[] | select(._meta."io.modelcontextprotocol.registry/official".isLatest) | select(.server.name=="io.github.kjgueye/netintel-mcp") | .server.version' || true)
+          echo "registry latest: ${R:-none}"
+          if [ "$R" = "$V" ]; then echo "registry=done" >> "$GITHUB_OUTPUT"; else echo "registry=todo" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Install, test
+        if: steps.v.outputs.npm == 'todo' || steps.v.outputs.registry == 'todo'
+        run: npm ci && npm test
+
+      - name: Publish to npm (OIDC, no token)
+        if: steps.v.outputs.npm == 'todo'
+        run: npm publish
+
+      # npm accepts a publish before the version is readable, and the registry
+      # validates against npm, so wait until npm shows it.
+      - name: Wait for npm to serve the version
+        if: steps.v.outputs.registry == 'todo'
+        run: |
+          V=${{ steps.v.outputs.version }}
+          for i in $(seq 1 20); do
+            if [ "$(npm view "netintel-mcp@$V" version 2>/dev/null)" = "$V" ]; then exit 0; fi
+            echo "waiting for npm to show $V ..."; sleep 15
+          done
+          echo "::error::npm never showed netintel-mcp@$V within 5 min"; exit 1
+
+      - name: Install cosign
+        if: steps.v.outputs.registry == 'todo'
+        uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
+
+      - name: Download and verify mcp-publisher
+        if: steps.v.outputs.registry == 'todo'
+        run: |
+          set -euo pipefail
+          archive="mcp-publisher_linux_amd64.tar.gz"
+          base_url="https://github.com/modelcontextprotocol/registry/releases/download/${MCP_PUBLISHER_VERSION}"
+          curl -fLsS -o "$archive" "$base_url/$archive"
+          curl -fLsS -o "$archive.sigstore.json" "$base_url/$archive.sigstore.json"
+          cosign verify-blob \
+            --bundle "$archive.sigstore.json" \
+            --certificate-identity "https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/${MCP_PUBLISHER_VERSION}" \
+            --certificate-oidc-issuer "https://token.actions.githubusercontent.com" \
+            "$archive"
+          tar xzf "$archive" mcp-publisher
+          rm -f "$archive" "$archive.sigstore.json"
+
+      - name: Publish to MCP registry (OIDC, no token)
+        if: steps.v.outputs.registry == 'todo'
+        run: |
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish
