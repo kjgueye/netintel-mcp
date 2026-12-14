@@ -77,7 +77,7 @@ Or add manually to your Claude Desktop config (the `env` block is optional — l
 | netintel_ssl_analyze | Performs a TLS handshake to inspect the certificate chain, probes… | $0.007 |
 | netintel_redirect_trace | Follows a URL through its full redirect chain (up to 20 hops)… | $0.01 |
 | netintel_security_headers | Fetches a URL and evaluates 10 security-critical response headers (CSP… | $0.01 |
-| netintel_email_auth | Email deliverability & domain security check — validates SPF, DKIM… | $0.002 |
+| netintel_email_auth | SPF, DKIM and DMARC check for any domain: email deliverability and… | $0.002 |
 | netintel_cloud_fingerprint | Fingerprints a domain's cloud infrastructure — DNS records, HTTP… | $0.01 |
 | netintel_schema_parse | Extract structured data from any unstructured text into your own JSON… | $0.01 |
 | netintel_asn_lookup | Resolves an IP address or domain to its Autonomous System Number (ASN)… | $0.03 |
@@ -86,28 +86,28 @@ Or add manually to your Claude Desktop config (the `env` block is optional — l
 | netintel_subnet_calc | Calculates IPv4/IPv6 subnet details from CIDR notation —… | $0.005 |
 | netintel_dns_propagation | Query a domain's DNS record across 10 geographically distributed public… | $0.03 |
 | netintel_dnssec_validate | Validate a domain's DNSSEC configuration over DNS-over-HTTPS: DS… | $0.03 |
-| netintel_ip_blacklist | Check an IP address against 15 major DNS blacklists (Spamhaus… | $0.05 |
+| netintel_ip_blacklist | Check an IP address against 15 major DNS blacklists (Spamhaus… | $0.005 |
 | netintel_tech_fingerprint | Fetch a URL and detect the full technology stack from HTTP response… | $0.05 |
 | netintel_breach_check | Check if a password has appeared in known data breaches using the… | $0.01 |
 | netintel_domain_availability | Check if a domain name is available for registration by querying RDAP… | $0.01 |
 | netintel_email_intel | Email verification & deliverability check (email validator / verifier)… | $0.005 |
 | netintel_og_scraper | Fetch any public URL and extract structured metadata — Open Graph tags… | $0.01 |
-| netintel_page_extract | Fetch any article or web page and extract clean readable text stripped… | $0.05 |
+| netintel_page_extract | Fetch any article or web page and extract clean readable text stripped… | $0.003 |
 | netintel_phone_intel | Parse and validate any phone number in any format, identify its country… | $0.05 |
-| netintel_robots_txt | Fetch and parse a domain's robots.txt file — returns all crawl rules by… | $0.01 |
+| netintel_robots_txt | Fetch and parse a domain's robots.txt file — returns all crawl rules by… | $0.003 |
 | netintel_rss_parser | Fetch and parse any RSS 2.0 or Atom feed URL and return structured… | $0.01 |
 | netintel_username_check | Check username availability across 20+ social platforms and developer… | $0.03 |
-| netintel_wayback_lookup | Query the Internet Archive Wayback Machine to check if a URL has ever… | $0.01 |
-| netintel_ip_reputation | IP reputation and malicious-IP check — screens an address against… | $0.05 |
-| netintel_cron_parser | Parse any cron expression into a human-readable explanation, validate… | $0.03 |
+| netintel_wayback_lookup | Query the Internet Archive Wayback Machine to check if a URL has ever… | $0.003 |
+| netintel_ip_reputation | IP reputation and malicious-IP check — screens an address against… | $0.005 |
+| netintel_cron_parser | Parse any cron expression into a human-readable explanation, validate… | $0.002 |
 | netintel_currency_exchange | Convert any amount between 32 fiat currencies (live European Central… | $0.01 |
 | netintel_github_intel | Fetch public metadata for any GitHub repository — stars, forks, open… | $0.03 |
-| netintel_holidays | Look up public holidays for any country and year, check whether a… | $0.005 |
+| netintel_holidays | Look up public holidays for any country and year, check whether a… | $0.002 |
 | netintel_ip_geo | IP geolocation lookup (geoip / IP location API) — geolocate any IPv4 or… | $0.002 |
-| netintel_jwt_inspector | Decode and inspect any JWT token — extracts header algorithm, payload… | $0.005 |
+| netintel_jwt_inspector | Decode and inspect any JWT token — extracts header algorithm, payload… | $0.002 |
 | netintel_lang_detect | Detect the language of any text input using stopword-set matching and… | $0.005 |
 | netintel_npm_intel | Fetch metadata for any npm package — download counts, latest version… | $0.01 |
-| netintel_sitemap_parser | Fetch and parse any XML sitemap or sitemap index file — returns URLs… | $0.01 |
+| netintel_sitemap_parser | Fetch and parse any XML sitemap or sitemap index file — returns URLs… | $0.003 |
 | netintel_url_safety | Check a URL against URLhaus malware database and heuristic phishing… | $0.01 |
 | netintel_domain_age | Determine a domain's age from registration data and archival history —… | $0.03 |
 | netintel_bulk_domain | Check availability of many domain names across multiple TLDs in a… | $0.10 |
@@ -122,7 +122,7 @@ Or add manually to your Claude Desktop config (the `env` block is optional — l
 | netintel_entity_extract | Extract named entities from text using Claude Haiku — people… | $0.05 |
 | netintel_sentiment | Sentiment analysis API — analyze sentiment of text and get a text… | $0.002 |
 | netintel_text_summarize | Summarize text, articles or documents — condense raw text, Markdown, or… | $0.005 |
-| netintel_translate | Translate up to 2000 words between languages using Claude Haiku —… | $0.02 |
+| netintel_translate | Translate up to 2000 words between languages using Claude Haiku —… | $0.01 |
 | netintel_translate_short | Translate text between languages — text translation API for short… | $0.01 |
 | netintel_domain_due_diligence | One call combines domain availability, heuristic value appraisal, and… | $0.20 |
 | netintel_domain_report_full | One premium call returns a complete six-part domain profile — DNS… | $0.25 |
@@ -132,8 +132,8 @@ Or add manually to your Claude Desktop config (the `env` block is optional — l
 | netintel_extract | Parse and normalize a freeform address string using Claude Haiku —… | $0.01 |
 | netintel_extract_contact | Extract structured contact details from text, an email signature, or… | $0.01 |
 | netintel_extract_invoice | Extract structured data from invoice or receipt text — or directly from… | $0.02 |
-| netintel_extract_resume | Extract structured data from resume/CV text using Claude Haiku —… | $0.02 |
-| netintel_extract_table | Extract tabular data from messy text or HTML using Claude Haiku —… | $0.02 |
+| netintel_extract_resume | Extract structured data from resume/CV text using Claude Haiku —… | $0.01 |
+| netintel_extract_table | Extract tabular data from messy text or HTML using Claude Haiku —… | $0.01 |
 | netintel_markdown | Convert messy HTML or text into clean, well-structured Markdown using… | $0.03 |
 | netintel_normalize | Conform messy or inconsistent JSON to a target schema using Claude… | $0.05 |
 | netintel_text_to_json | Turn unstructured text into structured JSON matching a caller-supplied… | $0.05 |
@@ -144,8 +144,8 @@ Or add manually to your Claude Desktop config (the `env` block is optional — l
 | netintel_event_extract | Event extraction / event parsing — turn any caption, announcement… | $0.05 |
 | netintel_messages | OpenAI-compatible chat completions over x402, answered by Claude Sonnet… | $0.06 |
 | netintel_ai_image | Generate agent-ready image assets (icons, logos, social graphics… | $0.25 |
-| netintel_convert | Convert any physical measurement — length, mass, volume, temperature… | $0.01 |
-| netintel_domain | Composite 0-100 trust/risk score for a domain in one call — blends… | $0.10 |
+| netintel_convert | Convert any physical measurement — length, mass, volume, temperature… | $0.002 |
+| netintel_domain | Composite 0-100 trust/risk score for a domain in one call — blends… | $0.05 |
 | netintel_translate_structured | Translate structured content — JSON, HTML, Markdown, templates, UI… | $0.02 |
 | netintel_translate_batch | Translate many independent strings in one request — each with a caller… | $0.05 |
 | netintel_json | Repair malformed JSON into valid JSON — fixes code fences, trailing… | $0.02 |
@@ -177,9 +177,9 @@ Or add manually to your Claude Desktop config (the `env` block is optional — l
 | netintel_token_info | Full profile for any ERC-20 token by contract address — name, symbol… | $0.02 |
 | netintel_wallet_balance | Token balance for any wallet — native coin, USDC and any ERC-20 on… | $0.005 |
 | netintel_wallet_intel | Counterparty due-diligence for any Base or Ethereum wallet — age… | $0.05 |
-| netintel_iban_validate | Validate any IBAN offline — mod-97 check digits, per-country structure… | $0.005 |
+| netintel_iban_validate | Validate any IBAN offline — mod-97 check digits, per-country structure… | $0.002 |
 | netintel_market_snapshot | One-call market briefing for agents — BTC/ETH/SOL spot + 24h moves… | $0.05 |
-| netintel_web_fetch | Fetch any URL and get the raw body back — JSON parsed, everything else… | $0.003 |
+| netintel_web_fetch | Fetch URL raw, or fetch JSON from an API: send any public URL and get… | $0.003 |
 | netintel_weather_current | Current weather for any city or lat/lon worldwide, plus a 3-day… | $0.002 |
 | netintel_weather_forecast | Multi-day weather forecast for any city or lat/lon worldwide — up to 16… | $0.003 |
 | netintel_prediction_markets | Live prediction market odds from Polymarket — list the top active… | $0.005 |
@@ -192,7 +192,7 @@ Or add manually to your Claude Desktop config (the `env` block is optional — l
 | netintel_exa_search | Exa neural web search for AI agents — POST or GET a query, get ranked… | $0.01 |
 | netintel_web_search | Web search for AI agents — one query in, ranked live results out… | $0.01 |
 | netintel_exa_contents | Clean page text for up to 3 URLs in one call via Exa's index + live… | $0.005 |
-| netintel_exa_answer | Ask a question, get a direct answer grounded in a live web search, with… | $0.01 |
+| netintel_exa_answer | Web answer with citations: ask a question, get a direct answer grounded… | $0.01 |
 | netintel_pdf_parse | Parse a PDF to text and Markdown: send a PDF url or base64 file, get… | $0.005 |
 | netintel_lead_check | Check a sales lead before outreach — one call verifies the email… | $0.005 |
 | netintel_web_monitor | Monitor a web page for changes — fetch a URL, compare it with your… | $0.003 |

@@ -149,7 +149,7 @@ three rows are those checks on their own, for when you need only one.
 | Is a domain available to register | `GET /domain-availability/check?domain=` | $0.01 |
 | Vet candidate domain names (availability, quality, typosquats, collisions) | `POST /domain/vet` | $0.20 |
 | IP geolocation | `GET /ip-geo/locate?ip=` | $0.002 |
-| IP reputation / malicious-IP check (AbuseIPDB + OTX) | `GET /ip-reputation/analyze?ip=` | $0.05 |
+| IP reputation / malicious-IP check (AbuseIPDB + OTX) | `GET /ip-reputation/analyze?ip=` | $0.005 |
 | Fetch a URL and get the raw body (JSON parsed, else text) | `POST /web/fetch {"url"}` | $0.003 |
 | Extract a page or PDF as clean Markdown | `GET /web/extract?url=` | $0.003 |
 | Web search (results + snippets) | `POST /web/search {"query"}` | $0.01 |
