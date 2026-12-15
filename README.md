@@ -108,7 +108,7 @@ Or add manually to your Claude Desktop config (the `env` block is optional — l
 | netintel_lang_detect | Detect the language of any text input using stopword-set matching and… | $0.005 |
 | netintel_npm_intel | Fetch metadata for any npm package — download counts, latest version… | $0.01 |
 | netintel_sitemap_parser | Fetch and parse any XML sitemap or sitemap index file — returns URLs… | $0.003 |
-| netintel_url_safety | Check a URL against URLhaus malware database and heuristic phishing… | $0.01 |
+| netintel_url_safety | Check a URL against Google Web Risk, Google's live unsafe-URL list for… | $0.01 |
 | netintel_domain_age | Determine a domain's age from registration data and archival history —… | $0.03 |
 | netintel_bulk_domain | Check availability of many domain names across multiple TLDs in a… | $0.10 |
 | netintel_domain_appraise | Estimate the market value tier of a domain name using transparent… | $0.03 |

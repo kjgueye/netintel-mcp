@@ -434,7 +434,7 @@ function registerTools(server, api) {
         }
     });
     // 36. URL Safety
-    server.tool("netintel_url_safety", "Check a URL against URLhaus malware database and heuristic analysis. Returns threat classification and risk score.", { url: z.string() }, async ({ url }) => {
+    server.tool("netintel_url_safety", "Check a URL against Google Web Risk (Google's live malware, phishing and unwanted-software list) plus heuristic analysis. Returns threat classification, Google threat types and risk score. A failed lookup returns 503 (not charged), never a false clean.", { url: z.string() }, async ({ url }) => {
         try {
             const res = await api.get("/url-safety/check", { params: { url } });
             return ok(res.data);
