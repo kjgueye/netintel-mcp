@@ -546,7 +546,7 @@ function registerTools(server: McpServer, api: AxiosInstance) {
   // 36. URL Safety
   server.tool(
     "netintel_url_safety",
-    "Check a URL against URLhaus malware database and heuristic analysis. Returns threat classification and risk score.",
+    "Check a URL against Google Web Risk (Google's live malware, phishing and unwanted-software list) plus heuristic analysis. Returns threat classification, Google threat types and risk score. A failed lookup returns 503 (not charged), never a false clean.",
     { url: z.string() },
     async ({ url }) => {
       try {
