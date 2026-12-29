@@ -2,7 +2,7 @@
 
 [![paidfor verdict for netintel.dev](https://paidfor.dev/badge/netintel.dev.svg)](https://paidfor.dev/seller/netintel.dev)
 
-MCP server for NetIntel — 124 network intelligence tools for AI agents.
+MCP server for NetIntel — 125 network intelligence tools for AI agents.
 DNS, SSL, WHOIS, email security, cloud fingerprinting, OSINT and more.
 Pay-per-call via x402 — the NetIntel API accepts USDC on Base or Solana. No API keys, and no private key to paste: pay from the wallet your agent already has (AgentCash, Coinbase Agentic Wallet or Coinbase Wallet MCP), or give this server a dedicated wallet key.
 Plus 3 router tools that find the best x402 endpoint for a job from **any** provider — [details below](#find-the-right-x402-endpoint-from-any-provider).
@@ -69,7 +69,7 @@ Or add manually to your Claude Desktop config (the `env` block is optional — l
 
 ## Tools
 
-124 pay-per-call tools across DNS, SSL/TLS, WHOIS & domains, email security, IP intelligence, web & content, OSINT, AI text processing, and bundled reports.
+125 pay-per-call tools across DNS, SSL/TLS, WHOIS & domains, email security, IP intelligence, web & content, OSINT, AI text processing, and bundled reports.
 
 | Tool | Description | Price |
 |------|-------------|-------|
@@ -197,6 +197,7 @@ Or add manually to your Claude Desktop config (the `env` block is optional — l
 | netintel_lead_check | Check a sales lead before outreach — one call verifies the email… | $0.005 |
 | netintel_web_monitor | Monitor a web page for changes — fetch a URL, compare it with your… | $0.003 |
 | netintel_domain_watch | Monitor a domain for changes — DNS records, nameservers, MX, SPF and… | $0.005 |
+| netintel_firewall_rules_check | Check a firewall rule change before applying it. Send before and after… | $0.02 |
 
 ## Find the right x402 endpoint from any provider
 

@@ -1324,6 +1324,23 @@ function registerTools(server, api) {
             return err(e);
         }
     });
+    // 128. Firewall Rules (POST) — hand-written: before/after take text (Cisco) or JSON (cloud).
+    server.tool("netintel_firewall_rules_check", "Check a firewall rule change before applying it: Cisco ACL, AWS security group or network ACL, Google Cloud VPC firewall, or Azure NSG. Returns exactly what traffic the change opens or blocks and which rule does it, SSH, RDP or database ports exposed to the internet, and rules that never take effect. Send only `after` to audit one rule set.", {
+        after: z.union([z.string(), z.record(z.any()), z.array(z.any())]).describe("Proposed rules. Cisco: the ACL as text. Cloud: the JSON from `aws ec2 describe-security-groups`, `aws ec2 describe-network-acls`, `gcloud compute firewall-rules list --format=json` or `az network nsg show`, as an object, an array or text."),
+        before: z.union([z.string(), z.record(z.any()), z.array(z.any())]).optional().describe("Rules in place now, in the same form as `after`. Omit to audit `after` alone."),
+        format: z.enum(["cisco-acl", "aws-security-group", "aws-network-acl", "gcp-firewall", "azure-nsg"]).optional().describe("Type of rule set. Detected from the content if omitted."),
+        direction: z.enum(["inbound", "outbound", "both"]).optional().describe("Cloud formats only. Default both."),
+        vnet_cidrs: z.array(z.string()).optional().describe("Required for azure-nsg: the VNet address space plus peered and on-premises ranges, e.g. [\"10.0.0.0/16\"]."),
+        target_tags: z.array(z.string()).optional().describe("gcp-firewall: network tags and service account of the VM being checked. Required if any rule has targets."),
+    }, async ({ after, before, format, direction, vnet_cidrs, target_tags }) => {
+        try {
+            const res = await api.post("/firewall-rules/check", { after, before, format, direction, vnet_cidrs, target_tags });
+            return ok(res.data);
+        }
+        catch (e) {
+            return err(e);
+        }
+    });
 }
 // The NetIntel Router: "which x402 endpoint should I call?" over the whole
 // Coinbase Bazaar catalog — every provider, not only NetIntel — on its own host.
