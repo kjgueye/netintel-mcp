@@ -466,12 +466,17 @@ function registerTools(server: McpServer, api: AxiosInstance) {
   // 30. Holidays
   server.tool(
     "netintel_holidays",
-    "Get public holidays by country. Check if a date is a business day or weekend. ISO 3166-1 alpha-2 country codes.",
-    { country: z.string(), year: z.number().optional(), month: z.number().optional() },
-    async ({ country, year, month }) => {
+    "Get public holidays for a country and year, and check whether a date is a business day (with the next business day). Set region (ISO 3166-2, e.g. US-CA, GB-ENG) when you know where the user is; without it only nationwide public or bank holidays count as days off.",
+    {
+      country: z.string().describe("ISO 3166-1 alpha-2 country code, e.g. US, GB"),
+      year: z.number().optional().describe("Defaults to the date's year, or the current year"),
+      date: z.string().optional().describe("YYYY-MM-DD date to check"),
+      region: z.string().optional().describe("ISO 3166-2 state or region, e.g. US-CA, GB-ENG"),
+    },
+    async ({ country, year, date, region }) => {
       try {
         const res = await api.get("/holidays/check", {
-          params: params({ country, year, month }),
+          params: params({ country, year, date, region }),
         });
         return ok(res.data);
       } catch (e) { return err(e); }
