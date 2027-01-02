@@ -1363,6 +1363,32 @@ function registerTools(server, api) {
             return err(e);
         }
     });
+    // 130. Web Screenshot (GET) — hand-written: the picture goes back as an MCP image
+    // block. ok() would put megabytes of base64 into the agent's context as text.
+    server.tool("netintel_web_screenshot", "Screenshot of a public web page, drawn by a real browser with JavaScript on. Returns a PNG or JPEG image of the visible screen or the full page, plus page details and, on request, the rendered text. Parts a site loads late, shows only while on screen, or hides from automated browsers can be missing. Blank pages, error pages, bot walls and sign-in redirects are not charged.", {
+        url: z.string().describe("Public http(s) page to capture, e.g. https://example.com"),
+        full_page: z.boolean().optional().describe("Capture the whole page, up to 10,000 pixels tall. Default false."),
+        width: z.number().int().min(320).max(1920).optional().describe("Browser width in pixels, 320 to 1920. Default 1280."),
+        height: z.number().int().min(240).max(2160).optional().describe("Browser height in pixels, 240 to 2160. Default 800."),
+        format: z.enum(["png", "jpeg"]).optional().describe("Default png. jpeg is smaller."),
+        include_text: z.boolean().optional().describe("Also return the visible text after JavaScript has run. Default false."),
+    }, async ({ url, full_page, width, height, format, include_text }) => {
+        try {
+            const res = await api.get("/web/screenshot", { params: params({ url, full_page, width, height, format, include_text }) });
+            const { image_base64, ...details } = res.data;
+            if (typeof image_base64 !== "string" || !image_base64)
+                return ok(details);
+            return {
+                content: [
+                    { type: "image", data: image_base64, mimeType: details.format === "jpeg" ? "image/jpeg" : "image/png" },
+                    { type: "text", text: JSON.stringify(details) },
+                ],
+            };
+        }
+        catch (e) {
+            return err(e);
+        }
+    });
 }
 // The NetIntel Router: "which x402 endpoint should I call?" over the whole
 // Coinbase Bazaar catalog — every provider, not only NetIntel — on its own host.
